@@ -2,7 +2,6 @@ package net.ritasister.wgrp.rslibs.entity.mob;
 
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -61,14 +60,11 @@ public final class MonsterCheckTypeImpl implements EntityCheckType<Entity, Entit
             EntityType.PILLAGER,
             EntityType.ZOGLIN,
             EntityType.ENDER_DRAGON,
-            //New mobs since mc 1.21
-            EntityHelper.getEntityType("BREEZE"),
-            EntityHelper.getEntityType("BOGGED"),
-            //New mobs since mc 1.21.4
-            EntityHelper.getEntityType("CREAKING"),
-            //New mobs since mc 1.21.11
-            EntityHelper.getEntityType("PARCHED"),
-            EntityHelper.getEntityType("ZOMBIE_NAUTILUS")
+            EntityType.BREEZE,
+            EntityType.BOGGED,
+            EntityType.CREAKING,
+            EntityType.PARCHED,
+            EntityType.ZOMBIE_NAUTILUS
         };
     }
 

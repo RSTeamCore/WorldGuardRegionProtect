@@ -2,7 +2,6 @@ package net.ritasister.wgrp.rslibs.entity.mob;
 
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -29,10 +28,9 @@ public final class GolemCheckTypeImpl implements EntityCheckType<Entity, EntityT
     @Override
     public EntityType @NotNull [] getEntityType() {
         return new EntityType[] {
-            EntityHelper.getEntityType("SNOWMAN"), //Only available on older version like be 1.20.2
-            EntityHelper.getEntityType("SNOW_GOLEM"), //Only available on newest version like be 1.21+
-            EntityHelper.getEntityType("COPPER_GOLEM"), // available from since 1.21.9
-            EntityType.IRON_GOLEM // Always available because it's been in the game since 1.2.1
+            EntityType.SNOW_GOLEM,
+            EntityType.COPPER_GOLEM,
+            EntityType.IRON_GOLEM
         };
     }
 

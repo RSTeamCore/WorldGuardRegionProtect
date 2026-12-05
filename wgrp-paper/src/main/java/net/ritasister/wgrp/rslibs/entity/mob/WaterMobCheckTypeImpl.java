@@ -3,7 +3,6 @@ package net.ritasister.wgrp.rslibs.entity.mob;
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.WaterMob;
@@ -39,7 +38,7 @@ public final class WaterMobCheckTypeImpl implements EntityCheckType<Entity, Enti
             EntityType.TROPICAL_FISH,
             EntityType.SALMON,
             EntityType.PUFFERFISH,
-            EntityHelper.getEntityType("NAUTILUS"), // available from since 1.21.11
+            EntityType.NAUTILUS  // available from since 1.21.11
         };
     }
 

@@ -2,7 +2,6 @@ package net.ritasister.wgrp.rslibs.entity.mob;
 
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
 import org.bukkit.entity.Animals;
 import org.bukkit.entity.Entity;
@@ -34,7 +33,7 @@ public final class AnimalCheckTypeImpl implements EntityCheckType<Entity, Entity
             //Water creature
             EntityType.AXOLOTL,
             //Land creature
-            EntityType.SULFUR_CUBE, // Since in Minecraft version from 26.2
+            EntityType.SULFUR_CUBE,
             EntityType.DONKEY,
             EntityType.PARROT,
             EntityType.TRADER_LLAMA,
@@ -45,7 +44,6 @@ public final class AnimalCheckTypeImpl implements EntityCheckType<Entity, Entity
             EntityType.FROG,
             EntityType.COW,
             EntityType.FOX,
-            EntityHelper.getEntityType("MUSHROOM_COW"), //Only available on older version like be 1.20.2
             EntityType.ZOMBIE_HORSE,
             EntityType.PANDA,
             EntityType.BEE,
@@ -64,10 +62,10 @@ public final class AnimalCheckTypeImpl implements EntityCheckType<Entity, Entity
             EntityType.TADPOLE,
             EntityType.CAMEL,
             EntityType.HOGLIN,
-            EntityHelper.getEntityType("CAMEL_HUSK"), // available from since 1.21.11
-            EntityHelper.getEntityType("ARMADILLO"), // available from since 1.20.5
-            //Only available on newest version like be 1.21+
-            EntityHelper.getEntityType("HAPPY_GHAST"), // available from since 1.21.6
+            EntityType.ARMADILLO, // available from since 1.20.5
+            EntityType.CAMEL_HUSK, // available from since 1.21.11
+            EntityType.HAPPY_GHAST, // available from since 1.21.6
+            EntityType.SULFUR_CUBE
         };
     }
 

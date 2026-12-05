@@ -40,8 +40,7 @@ public class PlaceholderAPIExpansion extends PlaceholderExpansion {
         }
 
         return switch (params.toLowerCase()) {
-            case "region_spying" ->
-                    wgrpPlugin.getSpyLog().contains(player.getUniqueId()) ? "true" : "false";
+            case "region_spying" -> Boolean.toString(wgrpPlugin.getSpyLog().contains(player.getUniqueId()));
             case "protected_region_name" -> {
                 if (player.getLocation() == null || player.getLocation().getWorld() == null) {
                     yield "Unknown world";
