@@ -27,7 +27,7 @@ dependencies {
     paperweight.paperDevBundle("26.3.build.+")
 
     //Plugins api
-    compileOnly("net.kyori:adventure-platform-bukkit:4.3.3")
+    compileOnly("net.kyori:adventure-platform-bukkфit:4.3.3")
     compileOnly(dependencyNotation = "com.sk89q.worldguard:worldguard-bukkit:7.0.16-SNAPSHOT")
     //compileOnly("com.sk89q.worldedit:worldedit-core:7.4.4")
     compileOnly("me.clip:placeholderapi:2.11.6")

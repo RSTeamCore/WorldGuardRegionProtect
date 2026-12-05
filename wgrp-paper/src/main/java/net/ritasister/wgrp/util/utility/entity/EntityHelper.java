@@ -12,7 +12,7 @@ public final class EntityHelper {
     public static @NotNull EntityType getEntityType(String typeName) {
         try {
             return EntityType.valueOf(typeName);
-        } catch (IllegalArgumentException ignored) {
+        } catch (IllegalArgumentException _) {
             return EntityType.UNKNOWN;
         }
     }

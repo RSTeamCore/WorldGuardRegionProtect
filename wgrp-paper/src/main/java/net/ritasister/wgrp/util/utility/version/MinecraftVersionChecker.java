@@ -51,7 +51,7 @@ public class MinecraftVersionChecker {
             final Version max = new Version(MAX_SUPPORTED);
 
             return current.compareTo(min) >= 0 && current.compareTo(max) <= 0;
-        } catch (Exception e) {
+        } catch (Exception _) {
             return false;
         }
     }
@@ -60,6 +60,7 @@ public class MinecraftVersionChecker {
         return bootstrap.getMinecraftVersion();
     }
 
+    @Contract(pure = true)
     public static String getSupportedVersionRange() {
         return SUPPORTED_VERSION_RANGE;
     }

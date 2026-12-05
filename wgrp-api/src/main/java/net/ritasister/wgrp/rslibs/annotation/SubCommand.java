@@ -1,5 +1,7 @@
 package net.ritasister.wgrp.rslibs.annotation;
 
+import net.ritasister.wgrp.api.tab.DefaultTabProvider;
+import net.ritasister.wgrp.api.tab.TabProvider;
 import net.ritasister.wgrp.rslibs.permissions.UtilPermissions;
 import org.jetbrains.annotations.NotNull;
 
@@ -40,8 +42,15 @@ public @interface SubCommand {
     String[] tabArgs() default {};
 
     /**
+     * Args
+     * @return dynamic tab complete arguments of subcommand.
+     */
+    Class<? extends TabProvider<?>> tabProvider() default DefaultTabProvider.class;
+
+    /**
      * Set description of subcommand.
      * @return description.
      */
     String description();
 }
+

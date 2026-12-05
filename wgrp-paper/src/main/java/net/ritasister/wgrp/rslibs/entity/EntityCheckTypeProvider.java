@@ -20,15 +20,16 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
-public class EntityCheckTypeProvider {
+public final class EntityCheckTypeProvider {
 
-    private final List<EntityCheckType<Entity, EntityType>> entityCheckTypes;
+    private final Map<EntityType, EntityCheckType<Entity, EntityType>> entityCheckTypes;
 
-    public EntityCheckTypeProvider(final @NotNull WorldGuardRegionProtectPaperPlugin wgrpPlugin) {
-        this.entityCheckTypes = Arrays.asList(
+    public EntityCheckTypeProvider(@NotNull WorldGuardRegionProtectPaperPlugin wgrpPlugin) {
+        final List<EntityCheckType<Entity, EntityType>> checkTypes = List.of(
                 // Mobs
                 new AmbientCheckTypeImpl(wgrpPlugin),
                 new AnimalCheckTypeImpl(wgrpPlugin),
@@ -38,24 +39,35 @@ public class EntityCheckTypeProvider {
                 new HumanEntityCheckTypeImpl(wgrpPlugin),
                 new AllayMobCheckTypeImpl(wgrpPlugin),
                 new GolemCheckTypeImpl(wgrpPlugin),
+
                 // Transport
                 new BoatMaterialCheckTypeImpl(wgrpPlugin),
                 new MinecartMaterialCheckTypeImpl(wgrpPlugin),
+
                 // Misc
                 new HangingCheckTypeImpl(wgrpPlugin),
                 new ArmorStandCheckTypeImpl(wgrpPlugin),
                 new ExplosiveCheckTypeImpl(wgrpPlugin),
                 new MiscCheckTypeImpl(wgrpPlugin)
         );
+
+        final Map<EntityType, EntityCheckType<Entity, EntityType>> registry = new EnumMap<>(EntityType.class);
+        for (EntityCheckType<Entity, EntityType> check : checkTypes) {
+            for (EntityType entityType : check.getEntityType()) {
+                registry.putIfAbsent(entityType, check);
+            }
+        }
+
+        this.entityCheckTypes = Map.copyOf(registry);
     }
 
-    public EntityCheckType<Entity, EntityType> getCheck(Entity entity) {
-        return this.entityCheckTypes
-                .stream()
-                .filter(check -> Arrays.asList(check.getEntityType()).contains(entity.getType()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Failed to find EntityCheckType for entity type " + entity.getType()));
-    }
+    public @NotNull EntityCheckType<Entity, EntityType> getCheck(@NotNull Entity entity) {
+        final EntityType entityType = entity.getType();
+        final EntityCheckType<Entity, EntityType> check = entityCheckTypes.get(entityType);
+        if (check == null) {
+            throw new IllegalArgumentException("Failed to find EntityCheckType for entity type " + entityType);
+        }
 
+        return check;
+    }
 }

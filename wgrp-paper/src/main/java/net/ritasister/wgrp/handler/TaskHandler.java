@@ -1,29 +1,43 @@
 package net.ritasister.wgrp.handler;
 
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
-import net.ritasister.wgrp.api.handler.Handler;
 import net.ritasister.wgrp.util.schedulers.FoliaRunnable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class TaskHandler implements Handler<Void> {
+public final class TaskHandler extends AbstractRegistrar<FoliaRunnable> {
 
-    private final WorldGuardRegionProtectPaperPlugin wgrpPlugin;
-    private final List<FoliaRunnable> tasks;
+    public TaskHandler(@NotNull WorldGuardRegionProtectPaperPlugin wgrpPlugin) {
+        super(wgrpPlugin);
+    }
 
-    public TaskHandler(WorldGuardRegionProtectPaperPlugin plugin, List<FoliaRunnable> tasks) {
-        this.wgrpPlugin = plugin;
-        this.tasks = tasks;
+    @Override
+    protected void registerItem(@NotNull FoliaRunnable task) {
+        wgrpPlugin.getTaskMap().put(task.getClass(), task);
     }
 
     @Override
     public void handle() {
-        tasks.forEach(task -> {
-            wgrpPlugin.getLogger().info("Registered task: " + task.getClass().getSimpleName());
-            wgrpPlugin.getTaskMap().put(task.getClass(), task);
-        });
-        wgrpPlugin.getLogger().info("All tasks registered successfully! List: " +
-                tasks.stream().map(t -> t.getClass().getSimpleName()).collect(Collectors.joining(", ")));
+        super.handle();
+    }
+
+    @Override
+    protected @NotNull String getComponentTypeName() {
+        return "folia-task";
+    }
+
+    @Override
+    protected @NotNull String getRegistrationSuccessMessage(@NotNull String registeredNames) {
+        return String.format(
+                "All tasks registered successfully! List of available registered tasks: %s",
+                registeredNames
+        );
+    }
+
+    @Override
+    protected @NotNull @Unmodifiable List<FoliaRunnable> getItems() {
+        return List.of();
     }
 }

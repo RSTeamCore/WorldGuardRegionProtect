@@ -2,7 +2,6 @@ package net.ritasister.wgrp.rslibs.entity.transport;
 
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
 import org.bukkit.Material;
 import org.bukkit.entity.Boat;
@@ -29,33 +28,36 @@ public final class BoatMaterialCheckTypeImpl implements EntityCheckType<Entity, 
     @Contract(" -> new")
     @Override
     public EntityType @NotNull [] getEntityType() {
-        return new EntityType[]{
-                //Since before mc 1.21.2+
-                EntityHelper.getEntityType("CHEST_BOAT"),
-                EntityHelper.getEntityType("BOAT"),
-                //Since after mc 1.21.2+
-                EntityHelper.getEntityType("ACACIA_BOAT"),
-                EntityHelper.getEntityType("ACACIA_CHEST_BOAT"),
-                EntityHelper.getEntityType("BAMBOO_RAFT"),
-                EntityHelper.getEntityType("BAMBOO_CHEST_RAFT"),
-                EntityHelper.getEntityType("BIRCH_BOAT"),
-                EntityHelper.getEntityType("BIRCH_CHEST_BOAT"),
-                EntityHelper.getEntityType("CHERRY_BOAT"),
-                EntityHelper.getEntityType("CHERRY_CHEST_BOAT"),
-                EntityHelper.getEntityType("DARK_OAK_BOAT"),
-                EntityHelper.getEntityType("DARK_OAK_CHEST_BOAT"),
-                EntityHelper.getEntityType("JUNGLE_BOAT"),
-                EntityHelper.getEntityType("JUNGLE_CHEST_BOAT"),
-                EntityHelper.getEntityType("MANGROVE_BOAT"),
-                EntityHelper.getEntityType("MANGROVE_CHEST_BOAT"),
-                EntityHelper.getEntityType("OAK_BOAT"),
-                EntityHelper.getEntityType("OAK_CHEST_BOAT"),
-                EntityHelper.getEntityType("PALE_OAK_BOAT"),
-                EntityHelper.getEntityType("PALE_OAK_CHEST_BOAT"),
-                EntityHelper.getEntityType("SPRUCE_BOAT"),
-                EntityHelper.getEntityType("SPRUCE_CHEST_BOAT"),
+        return new EntityType[] {
+            EntityType.ACACIA_BOAT,
+            EntityType.ACACIA_CHEST_BOAT,
 
+            EntityType.BAMBOO_RAFT,
+            EntityType.BAMBOO_CHEST_RAFT,
+
+            EntityType.BIRCH_BOAT,
+            EntityType.BIRCH_CHEST_BOAT,
+
+            EntityType.CHERRY_BOAT,
+            EntityType.CHERRY_CHEST_BOAT,
+
+            EntityType.DARK_OAK_BOAT,
+            EntityType.DARK_OAK_CHEST_BOAT,
+
+            EntityType.JUNGLE_BOAT,
+            EntityType.JUNGLE_CHEST_BOAT,
+
+            EntityType.MANGROVE_BOAT,
+            EntityType.MANGROVE_CHEST_BOAT,
+
+            EntityType.OAK_BOAT,
+            EntityType.OAK_CHEST_BOAT,
+
+            EntityType.PALE_OAK_BOAT,
+            EntityType.PALE_OAK_CHEST_BOAT,
+
+            EntityType.SPRUCE_BOAT,
+            EntityType.SPRUCE_CHEST_BOAT
         };
     }
-
 }

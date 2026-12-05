@@ -3,7 +3,6 @@ package net.ritasister.wgrp.rslibs.entity.misc;
 import net.ritasister.wgrp.WorldGuardRegionProtectPaperPlugin;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
 import net.ritasister.wgrp.util.config.field.ConfigFields;
-import net.ritasister.wgrp.util.utility.entity.EntityHelper;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
@@ -39,8 +38,7 @@ public final class MiscCheckTypeImpl implements EntityCheckType<Entity, EntityTy
             EntityType.WITHER_SKULL,
             EntityType.FALLING_BLOCK,
             EntityType.ARROW,
-            EntityType.SPECTRAL_ARROW,
-            EntityHelper.getEntityType("DROPPED_ITEM"),
+            EntityType.SPECTRAL_ARROW
         };
     }
 
