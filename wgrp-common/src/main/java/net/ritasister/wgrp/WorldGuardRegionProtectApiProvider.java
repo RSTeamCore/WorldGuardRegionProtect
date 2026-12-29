@@ -4,6 +4,7 @@ import net.ritasister.wgrp.api.WorldGuardRegionProtect;
 import net.ritasister.wgrp.api.WorldGuardRegionProtectProvider;
 import net.ritasister.wgrp.api.implementation.ApiEntityChecker;
 import net.ritasister.wgrp.api.implementation.ApiPermissionCheck;
+import net.ritasister.wgrp.api.implementation.ApiPlaceholderManager;
 import net.ritasister.wgrp.api.implementation.ApiPlatform;
 import net.ritasister.wgrp.api.implementation.ApiRegionAction;
 import net.ritasister.wgrp.api.implementation.ApiRegionProtect;
@@ -15,6 +16,7 @@ import net.ritasister.wgrp.api.messaging.MessagingService;
 import net.ritasister.wgrp.api.metadata.WorldGuardRegionProtectMetadata;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
 import net.ritasister.wgrp.api.model.permissions.PermissionCheck;
+import net.ritasister.wgrp.api.papi.PlaceholderManager;
 import net.ritasister.wgrp.api.platform.Platform;
 import net.ritasister.wgrp.api.manager.regions.RegionAction;
 import net.ritasister.wgrp.plugin.WorldGuardRegionProtectPlugin;
@@ -27,11 +29,12 @@ public class WorldGuardRegionProtectApiProvider implements WorldGuardRegionProte
 
     private final ApiPlatform platform;
     private final RegionAdapterManager<?, ?, ?> regionAdapterManager;
-    private final ToolsAdapterManager toolsAdapterManager;
+    private final ToolsAdapterManager<?> toolsAdapterManager;
     private final ApiEntityChecker<?, ?> entityCheckType;
     private final MessagingService<?> messagingService;
     private final PermissionCheck permissionCheck;
     private final RegionAction regionAction;
+    private final PlaceholderManager<?> placeholderManager;
 
     public WorldGuardRegionProtectApiProvider(WorldGuardRegionProtectPlugin plugin) {
         this.plugin = plugin;
@@ -43,6 +46,7 @@ public class WorldGuardRegionProtectApiProvider implements WorldGuardRegionProte
         this.regionAction = new ApiRegionAction(plugin);
         this.entityCheckType = new ApiEntityChecker<>(plugin);
         this.permissionCheck = new ApiPermissionCheck(plugin);
+        this.placeholderManager = new ApiPlaceholderManager<>(plugin);
 
         this.messagingService = plugin.getMessagingService();
     }
@@ -110,6 +114,11 @@ public class WorldGuardRegionProtectApiProvider implements WorldGuardRegionProte
     @Override
     public PermissionCheck getPermissionCheck() {
         return this.permissionCheck;
+    }
+
+    @Override
+    public @NonNull PlaceholderManager getPlaceholderManager() {
+        return this.placeholderManager;
     }
 
 }
