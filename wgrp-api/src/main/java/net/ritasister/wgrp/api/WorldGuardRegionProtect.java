@@ -7,6 +7,7 @@ import net.ritasister.wgrp.api.messaging.MessagingService;
 import net.ritasister.wgrp.api.metadata.WorldGuardRegionProtectMetadata;
 import net.ritasister.wgrp.api.model.entity.EntityCheckType;
 import net.ritasister.wgrp.api.model.permissions.PermissionCheck;
+import net.ritasister.wgrp.api.papi.PlaceholderManager;
 import net.ritasister.wgrp.api.platform.Platform;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.jetbrains.annotations.ApiStatus;
@@ -101,5 +102,16 @@ public interface WorldGuardRegionProtect {
      * @return the permission check manager.
      */
     PermissionCheck getPermissionCheck();
+
+    /**
+     * Retrieves the {@link PlaceholderManager} responsible for
+     * registering and managing placeholder handlers.
+     *
+     * @param <P> the platform-specific player type
+     * @return the placeholder manager
+     */
+    @ApiStatus.AvailableSince("1.12.3.25")
+    @NonNull
+    <P> PlaceholderManager<P> getPlaceholderManager();
 
 }

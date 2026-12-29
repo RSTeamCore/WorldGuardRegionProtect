@@ -9,11 +9,11 @@ import java.util.Set;
 public class MinecraftVersionChecker {
 
     private static final String MIN_SUPPORTED = "26.1";
-    private static final String MAX_SUPPORTED = "26.3";
+    private static final String MAX_SUPPORTED = "26.4";
 
     private static final String SUPPORTED_VERSION_RANGE = MIN_SUPPORTED + " - " + MAX_SUPPORTED;
     private static final Set<String> SUPPORTED_VERSIONS = Set.of(
-            "26.1", "26.1.1", "26.1.2", "26.2", "26.3"
+            "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"
     );
 
     private final WGRPBootstrap bootstrap;
