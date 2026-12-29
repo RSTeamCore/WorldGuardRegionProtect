@@ -2,7 +2,7 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import xyz.jpenilla.runpaper.task.RunServer
 
 plugins {
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
     alias(libs.plugins.shadow)
     alias(libs.plugins.runPaper)
 }
@@ -24,7 +24,7 @@ dependencies {
     implementation(project(":wgrp-common"))
 
     //Paper or Folia
-    paperweight.paperDevBundle("26.4.build.+")
+    paperweight.paperDevBundle("26.3.build.+")
 
     //Plugins api
     compileOnly("net.kyori:adventure-platform-bukkit:4.3.3")
